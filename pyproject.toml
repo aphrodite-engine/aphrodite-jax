@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aphrodite-jax"
+version = "0.1.0"
+description = "A small JAX-native inference engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jax>=0.5.0",
+    "jaxlib>=0.5.0",
+    "numpy>=1.26",
+    "safetensors>=0.4.3",
+    "tokenizers>=0.20",
+    "tqdm>=4.66",
+    "transformers>=4.51",
+    "xxhash>=3.5",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+aphrodite-jax-bench-perf = "aphrodite_jax.bench_perf:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aphrodite_jax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
